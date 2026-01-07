@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/TWOJ_USER/TWOJE_REPO.git
+    targetRevision: HEAD
+    path: apps/hello/overlays/sandbox
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: platform
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
